@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="auth-container" style="max-width: 600px;">
+    <h2 class="text-center text-primary mb-4">ดำเนินการชำระเงิน</h2>
+
+    <div class="mb-4 text-center">
+        <h3 class="mb-2">ยอดที่ต้องชำระ: <span class="text-primary">฿{{ "%.2f"|format(total) }}</span></h3>
+        <p class="text-muted">กรุณาโอนเงินมาที่บัญชี:</p>
+        <div
+            style="background: var(--bg-light); padding: 1rem; border-radius: 8px; margin-top: 1rem; border: 1px dashed var(--primary-color);">
+            <p><strong>ธนาคารกสิกรไทย</strong></p>
+            <p><strong>เลขที่บัญชี:</strong> 123-4-56789-0</p>
+            <p><strong>ชื่อบัญชี:</strong> บจก. Cosmetic Store</p>
+        </div>
+    </div>
+
+    <form action="{{ url_for('checkout') }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label class="form-label" for="slip">อัปโหลดสลิปการโอนเงิน (เฉพาะรูปภาพ)</label>
+            <input class="form-control" type="file" id="slip" name="slip" accept="image/*" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem;">ยืนยันการชำระเงิน</button>
+    </form>
+</div>
+{% endblock %}

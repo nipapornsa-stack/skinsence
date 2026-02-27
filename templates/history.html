@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2 class="mb-4 text-center">ประวัติการสั่งซื้อ</h2>
+
+{% if not orders %}
+<div class="text-center py-4">
+    <p class="mb-4">คุณยังไม่มีประวัติการสั่งซื้อ</p>
+    <a href="{{ url_for('products') }}" class="btn btn-primary">เลือกซื้อสินค้า</a>
+</div>
+{% else %}
+<div class="grid" style="display: grid; gap: 1.5rem; justify-content: center;">
+    {% for order in orders %}
+    <div class="card"
+        style="max-width: 800px; width: 100%; margin: 0 auto; border: 1px solid var(--border-color); border-radius: 12px; background: white; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <div class="flex justify-between align-center mb-3"
+            style="border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+            <div>
+                <h3 style="font-size: 1.2rem;">คำสั่งซื้อ #{{ order.id }}</h3>
+                <span class="text-muted" style="font-size: 0.9rem;">{{ order.created_at.strftime('%Y-%m-%d %H:%M:%S')
+                    }}</span>
+            </div>
+            <div>
+                {% if order.status == 'Pending' %}
+                <span class="badge"
+                    style="background: #f1c40f; color: white; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 500;">รอตรวจสอบ</span>
+                {% elif order.status == 'Approved' %}
+                <span class="badge"
+                    style="background: var(--success); color: white; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 500;">ชำระเงินเรียบร้อย</span>
+                {% elif order.status == 'Rejected' %}
+                <span class="badge"
+                    style="background: var(--danger); color: white; padding: 0.4rem 0.8rem; border-radius: 20px; font-weight: 500;">การชำระเงินถูกปฏิเสธ</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 1rem;">
+            <tbody>
+                {% for item in order.items %}
+                <tr style="border-bottom: 1px solid #f9f9f9;">
+                    <td style="padding: 0.5rem 0;">{{ item.product.name }}</td>
+                    <td style="padding: 0.5rem 0; text-align: center;">x{{ item.quantity }}</td>
+                    <td style="padding: 0.5rem 0; text-align: right;">฿{{ "%.2f"|format(item.price * item.quantity) }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="flex justify-between align-center">
+            <span class="text-muted" style="font-size: 0.9rem;">
+                <a href="{{ url_for('static', filename='uploads/' + order.payment_slip_url) }}" target="_blank"
+                    class="text-primary"><i class="fa-solid fa-paperclip"></i> ดูสลิปที่อัปโหลด</a>
+            </span>
+            <strong>ยอดรวม: <span class="text-primary" style="font-size: 1.2rem;">฿{{ "%.2f"|format(order.total_price)
+                    }}</span></strong>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

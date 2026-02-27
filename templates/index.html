@@ -1,0 +1,100 @@
+{% extends 'layout.html' %}
+{% block content %}
+<!-- Glowify Hero Section -->
+<div class="glowify-hero mb-4">
+    <div class="hero-text">
+        <h1 class="text-dark">ค้นพบความเปล่งประกายในตัวคุณ</h1>
+        <p class="text-muted">เปลี่ยนกิจวัตรความงามของคุณด้วยผลิตภัณฑ์ระดับพรีเมียม ช้อปเลยและเปล่งประกายในแบบของคุณ!
+        </p>
+        <a href="{{ url_for('products') }}" class="btn btn-primary"
+            style="align-self: flex-start; margin-top: 1rem;">เลือกซื้อสินค้า</a>
+    </div>
+    <div class="hero-image-placeholder">
+        <!-- We use background-color in CSS as placeholder. Feel free to replace with an actual img tag here -->
+        <img src="https://image.makewebcdn.com/makeweb/m_1920x0/ZUB1awVx4/cosmetics/463256808_520785674050313_860467328424744320_n.jpg"
+            alt="" srcset="" width="100%">
+        <i class="fa-solid fa-sparkles" style="font-size: 5rem; color: white; opacity: 0.8;"></i>
+    </div>
+</div>
+
+<!-- Features Info Bar -->
+<div class="features-bar mb-4">
+    <div class="feature-item">
+        <i class="fa-solid fa-shield-halved text-primary"></i>
+        <span>รับประกันคุณภาพ</span>
+    </div>
+    <div class="feature-item">
+        <i class="fa-solid fa-face-smile text-primary"></i>
+        <span>ลูกค้าพึงพอใจ</span>
+    </div>
+    <div class="feature-item">
+        <i class="fa-solid fa-leaf text-primary"></i>
+        <span>บริสุทธิ์และเป็นธรรมชาติ</span>
+    </div>
+    <div class="feature-item">
+        <i class="fa-solid fa-wand-magic-sparkles text-primary"></i>
+        <span>เหมาะกับคุณโดยเฉพาะ</span>
+    </div>
+    <div class="feature-item">
+        <i class="fa-solid fa-arrow-trend-up text-primary"></i>
+        <span>พัฒนาอย่างต่อเนื่อง</span>
+    </div>
+</div>
+
+<!-- Promo Banners -->
+<div class="promo-grid mb-4">
+    <div class="promo-banner" style="background: linear-gradient(135deg, #d3a4e9, #b98fd1);">
+        <span class="badge">ข้อเสนอเวลาจำกัด</span>
+        <h2>ซื้อ 2<br>แถม 1</h2>
+    </div>
+    <div class="promo-banner" style="background: linear-gradient(135deg, #ffafbd, #ffc3a0);">
+        <span class="badge">ลดจัดหนักช่วงซัมเมอร์</span>
+        <h2>ลดสูงสุด 20%</h2>
+        <p>สำหรับสกินแคร์ทุกรายการ!</p>
+    </div>
+</div>
+
+<h2 class="mb-4 text-center section-title" style="margin-top: 4rem;">สินค้ามาแรง</h2>
+<div class="product-grid">
+    {% for product in featured_products %}
+    <div class="product-card">
+        <div class="product-image-wrap">
+            <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}">
+            <div class="product-actions" style="position: absolute; top: 10px; right: 10px;">
+                <a href="{{ url_for('product_detail', product_id=product.id) }}"
+                    style="background: white; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: var(--text-dark); box-shadow: 0 2px 5px rgba(0,0,0,0.1);"><i
+                        class="fa-solid fa-eye"></i></a>
+            </div>
+        </div>
+        <div class="product-info">
+            <div class="product-rating">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                    class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <h3 class="product-title">{{ product.name }}</h3>
+            <p class="product-price">฿{{ "%.2f"|format(product.price) }}</p>
+            <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST">
+                <input type="hidden" name="quantity" value="1">
+                {% if current_user.is_authenticated %}
+                <button type="submit" class="btn btn-outline-primary btn-sm btn-block">เพิ่มลงตะกร้า</button>
+                {% else %}
+                <a href="{{ url_for('login') }}"
+                    class="btn btn-outline-primary btn-sm btn-block">เข้าสู่ระบบเพื่อสั่งซื้อ</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-center" style="grid-column: 1 / -1;">ไม่มีสินค้าแนะนำในขณะนี้</p>
+    {% endfor %}
+</div>
+
+<!-- Newsletter -->
+<div class="newsletter-section mt-4 mb-4 text-center" style="margin-top: 5rem;">
+    <h3>สมัครรับจดหมายข่าวเพื่อรับข่าวสารสินค้าใหม่<br>และโปรโมชั่นสุดพิเศษก่อนใคร</h3>
+    <form class="newsletter-form mt-3">
+        <input type="email" placeholder="ที่อยู่อีเมลของคุณ" required>
+        <button type="submit" class="btn btn-primary">ติดตาม</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+<div class="flex justify-between align-center mb-4">
+    <h2>จัดการคำสั่งซื้อ</h2>
+</div>
+
+<div class="grid" style="display: grid; gap: 1.5rem;">
+    {% for order in orders %}
+    <div class="card"
+        style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--border-color);">
+        <div class="flex justify-between align-center mb-3"
+            style="border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+            <div>
+                <h3 style="font-size: 1.2rem;">คำสั่งซื้อ #{{ order.id }} - ผู้ใช้: {{ order.user.username }}</h3>
+                <span class="text-muted" style="font-size: 0.9rem;">วันที่สั่งซื้อ: {{
+                    order.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+            </div>
+            <div class="flex align-center" style="gap: 1rem;">
+                <span style="font-size: 1.2rem; font-weight: 600; color: var(--primary-color);">ยอดรวม: ฿{{
+                    "%.2f"|format(order.total_price) }}</span>
+                {% if order.status == 'Pending' %}
+                <span class="badge"
+                    style="background: #f1c40f; color: white; padding: 0.4rem 0.8rem; border-radius: 20px;">รอตรวจสอบ</span>
+                {% elif order.status == 'Approved' %}
+                <span class="badge"
+                    style="background: var(--success); color: white; padding: 0.4rem 0.8rem; border-radius: 20px;">ชำระเงินเรียบร้อย</span>
+                {% elif order.status == 'Rejected' %}
+                <span class="badge"
+                    style="background: var(--danger); color: white; padding: 0.4rem 0.8rem; border-radius: 20px;">ปฏิเสธแล้ว</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="flex" style="gap: 2rem;">
+            <div style="flex: 1;">
+                <h4 class="mb-2">รายการสินค้า</h4>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 1rem;">
+                    <tbody>
+                        {% for item in order.items %}
+                        <tr style="border-bottom: 1px solid #f9f9f9;">
+                            <td style="padding: 0.4rem 0;">{{ item.product.name }}</td>
+                            <td style="padding: 0.4rem 0; text-align: center;">x{{ item.quantity }}</td>
+                            <td style="padding: 0.4rem 0; text-align: right;">฿{{ "%.2f"|format(item.price *
+                                item.quantity) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div style="flex: 1; border-left: 1px solid var(--border-color); padding-left: 2rem;">
+                <h4 class="mb-2">หลักฐานการชำระเงิน</h4>
+                {% if order.payment_slip_url %}
+                <a href="{{ url_for('static', filename='images/' + order.payment_slip_url) }}" target="_blank">
+                    <img src="{{ url_for('static', filename='images/' + order.payment_slip_url) }}"
+                        style="max-width: 150px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer;">
+                </a>
+                <p class="text-muted mt-2" style="font-size: 0.8rem;">คลิกที่รูปเพื่อดูขนาดเต็ม</p>
+                {% else %}
+                <p class="text-danger">ไม่พบหลักฐานการชำระเงิน</p>
+                {% endif %}
+
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #f9f9f9;">
+                    <form action="{{ url_for('admin_update_order', order_id=order.id) }}" method="POST" class="flex"
+                        style="gap: 0.5rem;">
+                        <select name="status" class="form-control" style="width: auto;">
+                            <option value="Pending" {% if order.status=='Pending' %}selected{% endif %}>รอตรวจสอบ
+                            </option>
+                            <option value="Approved" {% if order.status=='Approved' %}selected{% endif %}>อนุมัติ
+                                (ชำระเงินเรียบร้อย)</option>
+                            <option value="Rejected" {% if order.status=='Rejected' %}selected{% endif %}>ปฏิเสธ
+                                (ไม่อนุมัติ)</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary" style="padding: 0.4rem 1rem;">อัปเดตสถานะ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-center py-4">ยังไม่มีคำสั่งซื้อในระบบ</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'admin/layout.html' %}
+{% block content %}
+<div class="grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+    <div class="card"
+        style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center;">
+        <i class="fa-solid fa-box text-primary" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+        <h3>สินค้าทั้งหมด</h3>
+        <p class="text-muted mt-2">จัดการรายละเอียดสินค้า</p>
+        <a href="{{ url_for('admin_products') }}" class="btn btn-outline" style="margin-top: 1rem;">จัดการ</a>
+    </div>
+    <div class="card"
+        style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); text-align: center;">
+        <i class="fa-solid fa-cart-shopping text-success" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+        <h3>คำสั่งซื้อและชำระเงิน</h3>
+        <p class="text-muted mt-2">ตรวจสอบสลิปและสถานะ</p>
+        <a href="{{ url_for('admin_orders') }}" class="btn btn-outline"
+            style="border-color: var(--success); color: var(--success); margin-top: 1rem;">ตรวจสอบ</a>
+    </div>
+</div>
+{% endblock %}

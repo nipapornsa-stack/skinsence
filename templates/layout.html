@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinSense</title>
+    <!-- Use Google Fonts (Outfit or Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="top-bar">
+        <div class="container text-muted flex justify-between" style="font-size:0.8rem; padding: 0.5rem 0;">
+            <div><i class="fa-solid fa-globe"></i> TH &nbsp;|&nbsp; THB</div>
+            <div class="top-bar-links">
+                <a href="#">ศูนย์ช่วยเหลือ</a>
+                <a href="#">ติดตามสินค้า</a>
+            </div>
+        </div>
+    </div>
+    <header class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="{{ url_for('home') }}">
+                    Skin<span>Sense</span>
+                </a>
+            </div>
+            <div class="nav-search">
+                <form action="{{ url_for('products') }}" style="position:relative; display:flex;">
+                    <input type="text" placeholder="ค้นหาสินค้า...">
+                    <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+            <div class="nav-actions">
+                {% if current_user.is_authenticated %}
+                {% if current_user.is_admin %}
+                <a href="{{ url_for('admin_dashboard') }}" class="icon-link"><i class="fa-solid fa-shield-halved"></i>
+                    จัดการระบบ</a>
+                {% endif %}
+                <a href="{{ url_for('history') }}" class="icon-link"><i class="fa-solid fa-clock-rotate-left"></i>
+                    ประวัติสั่งซื้อ</a>
+                <a href="{{ url_for('cart') }}" class="icon-link"><i class="fa-solid fa-bag-shopping"></i>
+                    ตะกร้าของฉัน</a>
+                <a href="{{ url_for('logout') }}" class="icon-link text-muted"><i
+                        class="fa-solid fa-right-from-bracket"></i></a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="icon-link"><i class="fa-solid fa-user"></i> เข้าสู่ระบบ /
+                    สมัครสมาชิก</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+    <div class="secondary-nav">
+        <div class="container" style="display:flex; justify-content:center; gap: 2rem; font-weight: 500;">
+            <a href="{{ url_for('home') }}"
+                class="{% if request.endpoint == 'home' %}text-primary{% endif %}">หน้าแรก</a>
+            <a href="{{ url_for('products') }}"
+                class="{% if request.endpoint == 'products' %}text-primary{% endif %}">สินค้าทั้งหมด</a>
+            <a href="{{ url_for('categories') }}"
+                class="{% if request.endpoint == 'categories' or request.endpoint == 'category_products' %}text-primary{% endif %}">หมวดหมู่</a>
+            <a href="{{ url_for('brands') }}"
+                class="{% if request.endpoint == 'brands' or request.endpoint == 'brand_products' %}text-primary{% endif %}">แบรนด์แนะนำ</a>
+            <a href="{{ url_for('new_arrivals') }}"
+                class="{% if request.endpoint == 'new_arrivals' %}text-primary{% endif %}">สินค้ามาใหม่</a>
+        </div>
+    </div>
+
+    <main class="container py-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div>
+                    <h2 class="nav-brand mb-2"><a href="{{ url_for('home') }}" style="color:white">Skin<span
+                                style="color:var(--primary-color)">Sense</span></a></h2>
+                    <p class="text-muted" style="color:#aaa;">ค้นพบความเปล่งประกายในตัวคุณ
+                        ด้วยผลิตภัณฑ์สกินแคร์ระดับพรีเมียมของเรา</p>
+                </div>
+                <div>
+                    <h3 class="mb-2">เลือกซื้อ</h3>
+                    <ul style="list-style:none;">
+                        <li><a href="#" style="color:#aaa">สกินแคร์ (Skincare)</a></li>
+                        <li><a href="#" style="color:#aaa">เครื่องสำอาง (Makeup)</a></li>
+                        <li><a href="#" style="color:#aaa">ดูแลเส้นผม (Haircare)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="mb-2">ช่วยเหลือ</h3>
+                    <ul style="list-style:none;">
+                        <li><a href="#" style="color:#aaa">ติดต่อเรา</a></li>
+                        <li><a href="#" style="color:#aaa">คำถามที่พบบ่อย (FAQ)</a></li>
+                        <li><a href="#" style="color:#aaa">นโยบายการจัดส่ง</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="mb-2">ติดตามเรา</h3>
+                    <div style="font-size: 1.5rem; display:flex; gap: 1rem;">
+                        <i class="fa-brands fa-facebook"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-twitter"></i>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-text">&copy; 2026 SkinSense E-Commerce. สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

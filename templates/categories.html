@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h2 class="mb-4 text-center section-title">หมวดหมู่สินค้า</h2>
+<div class="grid"
+    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; justify-items: center; margin-top: 2rem;">
+    {% for category in categories %}
+    <a href="{{ url_for('category_products', category_name=category) }}"
+        style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: white; border: 1px solid var(--border-color); border-radius: 12px; width: 100%; height: 150px; text-align: center; color: var(--text-dark); text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <i class="fa-solid fa-tags text-primary mb-2" style="font-size: 2rem;"></i>
+        <h3 style="font-size: 1.2rem; font-weight: 600;">{{ category }}</h3>
+    </a>
+    {% else %}
+    <p class="text-center" style="grid-column: 1 / -1;">ไม่มีหมวดหมู่สินค้าในขณะนี้</p>
+    {% endfor %}
+</div>
+{% endblock %}

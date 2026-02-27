@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="product-detail flex"
+    style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); flex-wrap: wrap; gap: 2rem; padding: 2rem;">
+    <div class="product-image" style="flex: 1; min-width: 300px;">
+        <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}"
+            style="width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-color);">
+    </div>
+    <div class="product-info"
+        style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+        <h1 class="mb-2" style="color: var(--text-dark);">{{ product.name }}</h1>
+        <p class="text-primary mb-4" style="font-size: 2rem; font-weight: 700;">฿{{ "%.2f"|format(product.price) }}</p>
+        <div class="description mb-4 text-muted" style="line-height: 1.8;">
+            <p>{{ product.description }}</p>
+        </div>
+
+        <form action="{{ url_for('add_to_cart', product_id=product.id) }}" method="POST" class="add-to-cart-form"
+            style="display: flex; gap: 1rem; align-items: center; margin-top: auto;">
+            <div class="quantity-selector"
+                style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden;">
+                <button type="button" onclick="this.parentNode.querySelector('input[type=number]').stepDown()"
+                    style="padding: 0.8rem 1rem; background: var(--bg-light); border: none; cursor: pointer;">-</button>
+                <input class="quantity" min="1" name="quantity" value="1" type="number"
+                    style="width: 50px; text-align: center; border: none; padding: 0.8rem 0; font-size: 1rem; outline: none;">
+                <button type="button" onclick="this.parentNode.querySelector('input[type=number]').stepUp()"
+                    style="padding: 0.8rem 1rem; background: var(--bg-light); border: none; cursor: pointer;">+</button>
+            </div>
+
+            {% if current_user.is_authenticated %}
+            <button type="submit" class="btn btn-primary" style="flex: 1; padding: 0.8rem;"><i
+                    class="fa-solid fa-cart-plus"></i> เพิ่มลงตะกร้า</button>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-primary"
+                style="flex: 1; padding: 0.8rem; text-align: center;">เข้าสู่ระบบเพื่อซื้อสินค้า</a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+{% endblock %}
